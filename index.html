@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scoundrel - Solo Card Dungeon</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#room">Skip to room</a>
+    <main class="app" aria-labelledby="app-title">
+      <header class="top-bar">
+        <h1 id="app-title">Scoundrel</h1>
+        <p class="subtitle">Survive the dungeon deck.</p>
+      </header>
+
+      <section class="hud" aria-label="Game status">
+        <article class="hud-card">
+          <h2>Health</h2>
+          <div class="meter-wrap">
+            <progress id="health-meter" max="20" value="20" aria-label="Health meter"></progress>
+            <span id="health-text" class="hud-value">20 / 20</span>
+          </div>
+        </article>
+
+        <article class="hud-card">
+          <h2>Weapon</h2>
+          <p id="weapon-text" class="hud-value">None equipped</p>
+          <p id="weapon-history" class="muted">Last defeated: —</p>
+        </article>
+
+        <article class="hud-card compact">
+          <h2>Turn</h2>
+          <p id="turn-text" class="hud-value">1</p>
+        </article>
+
+        <article class="hud-card compact">
+          <h2>Deck</h2>
+          <p id="deck-text" class="hud-value">44</p>
+          <p id="discard-text" class="muted">Discard: 0</p>
+        </article>
+      </section>
+
+      <section class="controls" aria-label="Game controls">
+        <button id="new-game-btn" type="button">New Game</button>
+        <button id="restart-btn" type="button">Restart Saved</button>
+        <button id="avoid-btn" type="button">Avoid Room</button>
+        <button id="help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal">
+          Help / Rules
+        </button>
+        <button id="debug-toggle-btn" type="button" aria-expanded="false" aria-controls="debug-panel">
+          Debug
+        </button>
+      </section>
+
+      <section class="debug-panel hidden" id="debug-panel" aria-label="Debug tools">
+        <label for="seed-input">Shuffle seed (optional)</label>
+        <input id="seed-input" type="text" placeholder="e.g. nightly-seed" />
+        <button id="apply-seed-btn" type="button">New Game With Seed</button>
+        <details>
+          <summary>Deck order</summary>
+          <pre id="deck-order-output">Hidden</pre>
+        </details>
+      </section>
+
+      <section class="room-section">
+        <h2>Room</h2>
+        <p id="room-hint" class="muted">Choose 3 cards to resolve</p>
+        <div
+          id="room"
+          class="room-grid"
+          role="list"
+          aria-label="Current room cards"
+          tabindex="-1"
+        ></div>
+      </section>
+
+      <section class="result hidden" id="result-panel" aria-live="polite" aria-atomic="true"></section>
+
+      <section class="log-section" aria-label="Action log">
+        <h2>Action Log</h2>
+        <div
+          id="action-log"
+          class="action-log"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions text"
+          aria-atomic="false"
+        ></div>
+      </section>
+    </main>
+
+    <dialog id="help-modal" aria-labelledby="help-title">
+      <article class="modal-content">
+        <h2 id="help-title">How to Play Scoundrel</h2>
+        <p>
+          You start with 20 health and explore the dungeon by drawing rooms of 4 cards.
+          Each turn, either avoid the whole room (not twice in a row) or face it.
+        </p>
+        <ul>
+          <li><strong>Face a room:</strong> resolve any 3 cards, 4th card carries to next room.</li>
+          <li><strong>Monsters (♣/♠):</strong> hurt you unless your weapon blocks enough.</li>
+          <li><strong>Weapons (♦2-10):</strong> equip immediately, replacing previous weapon.</li>
+          <li><strong>Potions (♥2-10):</strong> heal up to 20; only one potion works per room.</li>
+          <li>
+            <strong>Weapon combo rule:</strong> if your weapon defeated a 9, next weapon hit must be 9
+            or less; after defeating 5, next must be 5 or less.
+          </li>
+        </ul>
+        <p>
+          Win by emptying the dungeon deck. Lose at 0 health. Score is remaining health on win, or
+          negative remaining monster total on loss.
+        </p>
+        <button id="close-help-btn" type="button">Close</button>
+      </article>
+    </dialog>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
